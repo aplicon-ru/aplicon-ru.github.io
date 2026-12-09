@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import rows from "../../../content/legal.json";
+import notice from "../../../content/legal-notice.json";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = { title: "О компании и реквизиты" };
@@ -14,6 +15,22 @@ export default function LegalPage() {
         <h1 className="m-0 mb-5 max-w-[24ch] font-ap-display text-[clamp(30px,4.4vw,50px)] leading-[1.12] font-medium text-wrap-pretty">
           О компании и реквизиты
         </h1>
+        <div className="mb-7 rounded-[14px] border border-[rgba(232,169,77,.4)] bg-[rgba(232,169,77,.06)] p-5 md:p-6">
+          <div className="mb-2.5 text-[12px] tracking-[.12em] uppercase text-ap-accent">{notice.title}</div>
+          <p className="m-0 max-w-[64ch] text-[clamp(14.5px,1.1vw,15.5px)] leading-[1.62] text-ap-ink text-wrap-pretty">
+            {notice.text}
+          </p>
+          {notice.document ? (
+            <a
+              href={notice.document.href}
+              target="_blank"
+              rel="noopener"
+              className="mt-3.5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ap-accent hover:!text-ap-accent-hover"
+            >
+              {notice.document.label} <span aria-hidden>↗</span>
+            </a>
+          ) : null}
+        </div>
         <p className="m-0 max-w-[64ch] text-[clamp(15px,1.2vw,17px)] leading-[1.6] text-white/66 text-wrap-pretty">
           При заключении договоров с ООО «Апликон» в преамбуле договора необходимо указывать:
         </p>
