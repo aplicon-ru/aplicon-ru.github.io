@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope, Silkscreen } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
@@ -36,6 +36,21 @@ export const metadata: Metadata = {
   },
   description:
     "Апликон — разработка, исследование, обучение, инновации. Свои продукты и проекты для заказчиков на 1С, Go, TypeScript/React.",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#1A2430" }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1A2430",
 };
 
 export default function RootLayout({
