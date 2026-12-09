@@ -17,10 +17,13 @@ export default function CopyValue({
   label,
   value,
   mono = false,
+  href,
 }: {
   label: string;
   value: string;
   mono?: boolean;
+  /** если задан — значение выводится ссылкой (например, tel: для телефона) */
+  href?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -52,9 +55,18 @@ export default function CopyValue({
 
   return (
     <span className="flex w-full items-center justify-between gap-3">
-      <span className={mono ? "font-ap-mono text-[14.5px] break-all text-ap-ink" : "text-[15.5px] text-ap-ink"}>
-        {value}
-      </span>
+      {href ? (
+        <a
+          href={href}
+          className={`${mono ? "font-ap-mono text-[14.5px] break-all" : "text-[15.5px]"} text-ap-ink underline-offset-3 transition-colors hover:!text-ap-accent hover:underline`}
+        >
+          {value}
+        </a>
+      ) : (
+        <span className={mono ? "font-ap-mono text-[14.5px] break-all text-ap-ink" : "text-[15.5px] text-ap-ink"}>
+          {value}
+        </span>
+      )}
       <button
         type="button"
         onClick={copy}

@@ -3,6 +3,7 @@ import rows from "../../../content/legal.json";
 import notice from "../../../content/legal-notice.json";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CopyValue from "@/components/CopyValue";
+import { telHref } from "@/lib/phone";
 
 export const metadata: Metadata = { title: "О компании и реквизиты" };
 
@@ -50,7 +51,12 @@ export default function LegalPage() {
               className={`ap-2col grid grid-cols-[minmax(0,250px)_minmax(0,1fr)] gap-x-[clamp(10px,2vw,32px)] border-t border-white/14 px-1 py-4.5 ${i === rows.length - 1 ? "border-b" : ""}`}
             >
               <span className="text-sm text-white/66">{label}</span>
-              <CopyValue label={label} value={value} mono={MONO_ROWS.has(label)} />
+              <CopyValue
+                label={label}
+                value={value}
+                mono={MONO_ROWS.has(label)}
+                href={label === "Телефон" ? telHref(value) : undefined}
+              />
             </div>
           ))}
         </div>

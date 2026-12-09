@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/content/site";
+import { telHref } from "@/lib/phone";
 
 export default function SiteFooter() {
   return (
@@ -41,7 +42,9 @@ export default function SiteFooter() {
             <a href={`mailto:${site.email}`} className="text-white/78 hover:!text-ap-accent">
               {site.email}
             </a>
-            <span className="text-white/78">{site.phone}</span>
+            <a href={telHref(site.phone)} className="text-white/78 hover:!text-ap-accent">
+              {site.phone}
+            </a>
           </div>
         </div>
       </div>

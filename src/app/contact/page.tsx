@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { telHref } from "@/lib/phone";
 import { site } from "@/lib/content/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -32,7 +33,12 @@ export default function ContactPage() {
             </div>
             <div className="border-t border-white/12 pt-3.5">
               <div className="mb-1.25 text-[13px] text-white/55">Телефон</div>
-              <span className="text-[17px] font-semibold text-ap-ink">{site.phone}</span>
+              <a
+                href={telHref(site.phone)}
+                className="text-[17px] font-semibold text-ap-ink hover:!text-ap-accent"
+              >
+                {site.phone}
+              </a>
             </div>
           </div>
         </div>
