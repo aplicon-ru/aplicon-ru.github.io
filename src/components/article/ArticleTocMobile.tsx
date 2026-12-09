@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import toc from "../../../content/mailstack-toc.json";
+import defaultToc from "../../../content/mailstack-toc.json";
 import { useTocActive } from "./useTocActive";
+
+export type TocItem = { id: string; n: string; label: string };
 
 // Мобильная версия содержания: свёрнутая строка прилипает под шапкой при
 // прокрутке, разворачивается в список по тапу. На десктопе скрыта — там
 // ArticleToc (боковая колонка).
-export default function ArticleTocMobile() {
+export default function ArticleTocMobile({ items }: { items?: TocItem[] }) {
+  const toc = items ?? defaultToc;
   const active = useTocActive(toc.map((t) => t.id));
   const [open, setOpen] = useState(false);
   const activeItem = toc.find((t) => t.id === active) ?? toc[0];

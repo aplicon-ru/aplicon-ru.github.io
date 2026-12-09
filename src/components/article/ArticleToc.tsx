@@ -1,11 +1,14 @@
 "use client";
 
-import toc from "../../../content/mailstack-toc.json";
+import defaultToc from "../../../content/mailstack-toc.json";
 import { useTocActive } from "./useTocActive";
+
+export type TocItem = { id: string; n: string; label: string };
 
 // Десктопная боковая колонка. На мобиле скрыта — там ArticleTocMobile
 // (выпадающий список, прилипает под шапкой при прокрутке).
-export default function ArticleToc() {
+export default function ArticleToc({ items }: { items?: TocItem[] }) {
+  const toc = items ?? defaultToc;
   const active = useTocActive(toc.map((t) => t.id));
 
   return (
