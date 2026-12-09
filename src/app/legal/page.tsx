@@ -15,7 +15,7 @@ export default function LegalPage() {
         <h1 className="m-0 mb-5 max-w-[24ch] font-ap-display text-[clamp(30px,4.4vw,50px)] leading-[1.12] font-medium text-wrap-pretty">
           О компании и реквизиты
         </h1>
-        <div className="mb-7 rounded-[14px] border border-[rgba(232,169,77,.4)] bg-[rgba(232,169,77,.06)] p-5 md:p-6">
+        <div className="mb-7 rounded-[14px] border border-[rgba(232,169,77,.5)] bg-[rgba(232,169,77,.07)] p-5 md:p-6">
           <div className="mb-2.5 text-[12px] tracking-[.12em] uppercase text-ap-accent">{notice.title}</div>
           <p className="m-0 max-w-[64ch] text-[clamp(14.5px,1.1vw,15.5px)] leading-[1.62] text-ap-ink text-wrap-pretty">
             {notice.text}
@@ -25,7 +25,7 @@ export default function LegalPage() {
               href={notice.document.href}
               target="_blank"
               rel="noopener"
-              className="mt-3.5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ap-accent hover:!text-ap-accent-hover"
+              className="mt-3.5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ap-accent underline decoration-[rgba(232,169,77,.45)] underline-offset-4 hover:!text-ap-accent-hover hover:decoration-current"
             >
               {notice.document.label} <span aria-hidden>↗</span>
             </a>
