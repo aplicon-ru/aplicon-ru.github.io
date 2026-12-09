@@ -1,6 +1,7 @@
 {
   "name": "Апликон",
-  "tagline": "Разработка ·\u00a0Исследование ·\u00a0Обучение ·\u00a0Инновации",
+  "tagline": "Разработка · Исследование · Обучение · Инновации",
+  "taglineLines": ["Разработка · Исследование", "Обучение · Инновации"],
   "domain": "aplicon.ru",
   "email": "hello@aplicon.ru",
   "learningEmail": "learn@aplicon.ru",
