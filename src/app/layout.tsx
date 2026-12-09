@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import CallWidget from "@/components/CallWidget";
 import { site } from "@/lib/content/site";
 import { METRIKA_COUNTER_ID, METRIKA_INLINE_SCRIPT } from "@/lib/metrika";
 
@@ -76,6 +77,8 @@ export default function RootLayout({
           <SiteFooter />
         </div>
         <ScrollToTopButton />
+        {/* Звонок из браузера: WebRTC → наша ВАТС (vats.aplicon.ru) → офисный аппарат */}
+        <CallWidget phone={site.phone} />
         <noscript>
           <div>
             <img

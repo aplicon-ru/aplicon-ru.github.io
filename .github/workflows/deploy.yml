@@ -31,6 +31,9 @@ jobs:
       # aplicon.ru — кастомный домен в корне, NEXT_PUBLIC_BASE_PATH не нужен
       # (в отличие от goldmean.ru, который живёт в подкаталоге /goldmean.ru).
       - name: Build
+        env:
+          # учётка WebRTC-виджета (Asterisk, endpoint «web», только звонок в офис)
+          NEXT_PUBLIC_VATS_PASS: ${{ secrets.NEXT_PUBLIC_VATS_PASS }}
         run: npm run build
 
       # На Pages нет обработки 404 из Next — кладём заглушку от Jekyll подальше
