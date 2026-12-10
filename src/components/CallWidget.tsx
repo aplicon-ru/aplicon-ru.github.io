@@ -68,6 +68,7 @@ export default function CallWidget({ phone }: { phone?: string }) {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [formErr, setFormErr] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const userRef = useRef<{ hangup: () => Promise<void>; disconnect: () => Promise<void> } | null>(null);
   const closingRef = useRef(false);
@@ -241,6 +242,10 @@ export default function CallWidget({ phone }: { phone?: string }) {
   const submit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      if (!consent) {
+        setFormErr("Нужно согласие на обработку персональных данных.");
+        return;
+      }
       const digits = fPhone.replace(/\D/g, "");
       if (digits.length < 10) {
         setFormErr("Проверьте номер: нужно 10 цифр, например 912 345-67-89.");
@@ -390,6 +395,22 @@ export default function CallWidget({ phone }: { phone?: string }) {
                   onChange={(e) => setHoney(e.target.value)}
                   className="pointer-events-none absolute h-0 w-0 opacity-0"
                 />
+                <label className="flex items-start gap-2 text-[11.5px] leading-snug text-white/60">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    required
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-ap-accent"
+                  />
+                  <span>
+                    Согласен на обработку персональных данных в соответствии с{" "}
+                    <a href="/privacy/" target="_blank" rel="noopener" className="text-ap-accent underline">
+                      политикой
+                    </a>
+                    .
+                  </span>
+                </label>
                 {formErr && <p className="m-0 text-[12px] leading-snug text-red-300">{formErr}</p>}
                 <button
                   type="submit"
