@@ -6,7 +6,7 @@
   "email": "hello@aplicon.ru",
   "learningEmail": "learn@aplicon.ru",
   "phone": "+7 3532 37 87 80",
-  "academyUrl": "https://academ.aplicon.ru",
+  "academyUrl": "https://academy.aplicon.ru",
   "githubUrl": "https://github.com/aplicon-ru",
   "messengers": [
     { "label": "Telegram", "href": "#" },
@@ -32,7 +32,7 @@
       { "label": "О компании и реквизиты", "href": "/legal" },
       { "label": "Политика конфиденциальности", "href": "/privacy" },
       { "label": "Блог", "href": "/blog" },
-      { "label": "Академия iMiron ↗", "href": "https://academ.aplicon.ru", "external": true },
+      { "label": "Академия iMiron ↗", "href": "https://academy.aplicon.ru", "external": true },
       { "label": "GitHub ↗", "href": "https://github.com/aplicon-ru", "external": true }
     ]
   }

@@ -8,7 +8,8 @@ import SiteFooter from "@/components/SiteFooter";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import CallWidget from "@/components/CallWidget";
 import { site } from "@/lib/content/site";
-import { METRIKA_COUNTER_ID, METRIKA_INLINE_SCRIPT } from "@/lib/metrika";
+import MetrikaGate from "@/components/MetrikaGate";
+import CookieBanner from "@/components/CookieBanner";
 
 const unbounded = Unbounded({
   variable: "--font-unbounded",
@@ -64,9 +65,7 @@ export default function RootLayout({
       lang="ru"
       className={`${unbounded.variable} ${manrope.variable} ${silkscreen.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: METRIKA_INLINE_SCRIPT }} />
-      </head>
+      <head />
       <body>
         <Script id="a11y-boot" strategy="beforeInteractive">
           {A11Y_BOOT}
@@ -84,15 +83,8 @@ export default function RootLayout({
         <ScrollToTopButton />
         {/* Звонок из браузера: WebRTC → наша ВАТС (vats.aplicon.ru) → офисный аппарат */}
         <CallWidget phone={site.phone} />
-        <noscript>
-          <div>
-            <img
-              src={`https://mc.yandex.ru/watch/${METRIKA_COUNTER_ID}`}
-              style={{ position: "absolute", left: "-9999px" }}
-              alt=""
-            />
-          </div>
-        </noscript>
+        <MetrikaGate />
+        <CookieBanner />
       </body>
     </html>
   );

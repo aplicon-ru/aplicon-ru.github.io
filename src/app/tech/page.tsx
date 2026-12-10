@@ -56,7 +56,7 @@ export default function TechPage() {
             <a href="/contact" className="text-ap-accent">
               Хотите с нами — напишите →
             </a>
-            <a href="https://academ.aplicon.ru" target="_blank" rel="noopener" className="text-ap-accent">
+            <a href="https://academy.aplicon.ru" target="_blank" rel="noopener" className="text-ap-accent">
               Сначала научиться — Академия →
             </a>
           </div>

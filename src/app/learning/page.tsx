@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { programs, format } from "../../../content/learning.json";
+import { programs, format, academyUrl } from "../../../content/learning.json";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = { title: "Обучение" };
@@ -14,8 +14,15 @@ export default function LearningPage() {
           Учим на реальных проектах, а не на учебных примерах
         </h1>
         <p className="m-0 max-w-[62ch] text-[clamp(16px,1.3vw,18px)] leading-[1.62] text-white/72 text-wrap-pretty">
-          Программы ведут инженеры, которые сейчас работают над задачами Апликона. Материал курса — код и данные из практики, а не синтетические задачи.
+          Обучение ведёт Академия Апликон. Программы собраны из практики наших проектов
+          и серии книг об устройстве платформы — не из учебных примеров.
         </p>
+        <a
+          href={academyUrl}
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ap-accent px-6 py-3 text-[15px] font-semibold text-[#1A2430] no-underline transition-colors hover:bg-ap-accent-hover"
+        >
+          Перейти в Академию Апликон ↗
+        </a>
       </section>
       <section className="mx-auto max-w-[1220px] px-6 pb-[clamp(44px,5vw,72px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4.5">
@@ -33,6 +40,15 @@ export default function LearningPage() {
         </div>
       </section>
       <section className="border-t border-white/[.09]">
+        <div className="mx-auto max-w-[1220px] px-6 pt-[clamp(28px,3vw,40px)]">
+          <p className="m-0 text-[14.5px] leading-[1.6] text-white/55">
+            Сведения об образовательной организации, документы и порядок приёма — в разделе{" "}
+            <a href={`${academyUrl}/sveden/`} className="text-ap-accent no-underline hover:underline">
+              «Сведения об образовательной организации»
+            </a>{" "}
+            на сайте академии.
+          </p>
+        </div>
         <div className="mx-auto grid max-w-[1220px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6.5 px-6 py-[clamp(44px,6vw,80px)]">
           {format.map((f) => (
             <div key={f.title}>
