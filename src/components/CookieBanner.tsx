@@ -52,11 +52,11 @@ export default function CookieBanner() {
       )}
 
       <p className="mt-3 mb-0 text-[12.5px] leading-[1.5] text-white/55">
-        Продолжая пользоваться сайтом, вы соглашаетесь с{" "}
+        Что именно собираем и зачем — в{" "}
         <Link href="/privacy/" className="text-ap-accent no-underline hover:underline">
-          политикой обработки персональных данных
+          политике обработки персональных данных
         </Link>
-        .
+        . Выбор можно изменить в любой момент, очистив данные сайта в браузере.
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2.5">
