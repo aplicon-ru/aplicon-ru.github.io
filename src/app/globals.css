@@ -221,3 +221,36 @@ html[data-a11y-theme] .a11y-panel h2 {
 html[data-a11y-theme="sepia"] header img {
   filter: brightness(0) saturate(0);
 }
+
+/* Панель настроек в цветовых схемах: возвращаем рамки, заливку активного выбора и свотчи */
+html[data-a11y-theme] .a11y-panel .chip {
+  border: 1px solid var(--a11y-line) !important;
+  background: transparent !important;
+}
+html[data-a11y-theme] .a11y-panel .chip.on {
+  border-color: var(--a11y-link) !important;
+  box-shadow: inset 0 0 0 2px var(--a11y-link) !important;
+}
+html[data-a11y-theme] .a11y-panel .swatch {
+  border: 1px solid var(--a11y-line) !important;
+}
+html[data-a11y-theme] .a11y-panel .swatch.normal {
+  background: #1a2430 !important;
+}
+html[data-a11y-theme] .a11y-panel .swatch.dark {
+  background: #072134 !important;
+}
+html[data-a11y-theme] .a11y-panel .swatch.bw {
+  background: #000 !important;
+  border-color: #ffdc00 !important;
+}
+html[data-a11y-theme] .a11y-panel .swatch.sepia {
+  background: #f0e6cd !important;
+}
+html[data-a11y-theme] .a11y-panel input[type="checkbox"] {
+  accent-color: var(--a11y-link);
+}
+html[data-a11y-theme] .a11y-panel .reset {
+  border: 1px solid var(--a11y-line) !important;
+  background: transparent !important;
+}
