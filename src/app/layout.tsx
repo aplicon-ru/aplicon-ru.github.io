@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope, Silkscreen } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
+import { A11Y_BOOT } from "@/components/A11ySettings";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
@@ -66,6 +68,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: METRIKA_INLINE_SCRIPT }} />
       </head>
       <body>
+        <Script id="a11y-boot" strategy="beforeInteractive">
+          {A11Y_BOOT}
+        </Script>
         <div className="flex min-h-screen flex-col overflow-x-clip bg-ap-bg text-ap-ink text-base md:block">
           <SiteHeader />
           {/* На мобиле растягивается на весь остаток экрана, чтобы подвал

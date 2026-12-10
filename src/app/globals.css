@@ -70,3 +70,154 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Версия для слабовидящих: атрибуты на <html>, значения в localStorage */
+/* ------------------------------------------------------------------ */
+html[data-a11y-font="1"] {
+  zoom: 1.12;
+}
+html[data-a11y-font="2"] {
+  zoom: 1.25;
+}
+
+html[data-a11y-spacing="1"] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.08em;
+  line-height: 1.7;
+}
+html[data-a11y-spacing="2"] body {
+  letter-spacing: 0.08em;
+  word-spacing: 0.16em;
+  line-height: 1.85;
+}
+
+html[data-a11y-images="off"] img,
+html[data-a11y-images="off"] video {
+  display: none !important;
+}
+
+/* Цветовые схемы: цвет гасится, структура и контраст сохраняются */
+html[data-a11y-theme="dark"] {
+  --a11y-bg: #072134;
+  --a11y-ink: #d6e7f2;
+  --a11y-link: #ffd54a;
+  --a11y-line: #2b4a63;
+}
+html[data-a11y-theme="bw"] {
+  --a11y-bg: #000000;
+  --a11y-ink: #ffdc00;
+  --a11y-link: #ffdc00;
+  --a11y-line: #ffdc00;
+}
+html[data-a11y-theme="sepia"] {
+  --a11y-bg: #f0e6cd;
+  --a11y-ink: #2b2118;
+  --a11y-link: #6b4400;
+  --a11y-line: rgba(43, 33, 24, 0.35);
+}
+
+html[data-a11y-theme] body {
+  background: var(--a11y-bg) !important;
+  color: var(--a11y-ink) !important;
+}
+html[data-a11y-theme] body * {
+  color: inherit !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--a11y-line) !important;
+  box-shadow: none !important;
+}
+html[data-a11y-theme] body a {
+  color: var(--a11y-link) !important;
+  text-decoration: underline !important;
+}
+
+/* Панель настроек — вне перекраски, чтобы кнопки оставались различимыми */
+html[data-a11y-theme] .a11y-panel,
+html[data-a11y-theme] .a11y-panel * {
+  color-scheme: light dark;
+}
+.a11y-panel section {
+  margin-bottom: 26px;
+}
+.a11y-panel h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 246, 247, 0.55);
+}
+html[data-a11y-theme] .a11y-panel h2 {
+  color: inherit !important;
+  opacity: 0.7;
+}
+.a11y-panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.a11y-panel .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(36, 47, 61, 0.5);
+  color: var(--ap-ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+.a11y-panel .chip.on {
+  border-color: var(--ap-accent);
+  background: rgba(232, 169, 77, 0.16);
+}
+.a11y-panel .chip .lbl {
+  font-size: 13px;
+}
+.a11y-panel .swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.a11y-panel .swatch.normal {
+  background: #1a2430;
+}
+.a11y-panel .swatch.dark {
+  background: #072134;
+}
+.a11y-panel .swatch.bw {
+  background: #000;
+  border-color: #ffdc00;
+}
+.a11y-panel .swatch.sepia {
+  background: #f0e6cd;
+}
+.a11y-panel .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.a11y-panel .toggle input {
+  width: 18px;
+  height: 18px;
+}
+.a11y-panel .reset {
+  margin-top: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: var(--ap-ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* В светлой схеме логотип белый — переводим в тёмный силуэт */
+html[data-a11y-theme="sepia"] header img {
+  filter: brightness(0) saturate(0);
+}
