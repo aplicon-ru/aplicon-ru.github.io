@@ -1,10 +1,22 @@
 import rows from "../../content/legal.json";
 import notice from "../../content/legal-notice.json";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CopyAll from "@/components/CopyAll";
 import CopyValue from "@/components/CopyValue";
 import { telHref } from "@/lib/phone";
 
 const MONO_ROWS = new Set(["р/с", "БИК", "к/с", "ИНН", "КПП", "ОКПО", "ОКВЭД", "ОГРН", "ЭДО"]);
+
+/** В буфер уходит «машинная» форма: числа без пробелов, остальное как есть. */
+function machineForm(value: string) {
+  return /^\d[\d\s]*$/.test(value) ? value.replace(/[\s\u00A0\u202F\u2009]/g, "") : value.trim();
+}
+
+/** Комплект реквизитов одним блоком: наименование, затем поля «Ключ: значение». */
+function requisitesBlock(list: [string, string][]) {
+  const body = list.map(([label, value]) => `${label}: ${machineForm(value)}`).join("\n");
+  return `Общество с ограниченной ответственностью «Апликон»\n${body}`;
+}
 
 /**
  * Содержимое страницы реквизитов. Живёт отдельно, потому что страница
@@ -51,6 +63,12 @@ export default function Requisites({
         <p className="mt-4.5 mb-0 max-w-[64ch] text-[clamp(15px,1.2vw,17px)] leading-[1.6] text-white/66 text-wrap-pretty">
           Также сообщаем свои почтовые и банковские реквизиты для включения в договор:
         </p>
+        <div className="mt-5">
+          <CopyAll
+            text={requisitesBlock(rows as [string, string][])}
+            hint="В буфер попадут наименование и все поля ниже — по строке на реквизит, числа без пробелов."
+          />
+        </div>
       </section>
       <section className="mx-auto max-w-[1000px] px-6 pb-[clamp(64px,9vw,112px)]">
         <div className="grid">
