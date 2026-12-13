@@ -32,6 +32,14 @@ export default function ContactPage() {
               </a>
             </div>
             <div className="border-t border-white/12 pt-3.5">
+              <div className="mb-1.25 text-[13px] text-white/55">Офис</div>
+              <div className="text-[15.5px] leading-[1.5] text-ap-ink">{site.officeAddress}</div>
+            </div>
+            <div className="border-t border-white/12 pt-3.5">
+              <div className="mb-1.25 text-[13px] text-white/55">Часы</div>
+              <div className="text-[15.5px] leading-[1.5] text-ap-ink">{site.officeHours}</div>
+            </div>
+            <div className="border-t border-white/12 pt-3.5">
               <div className="mb-1.25 text-[13px] text-white/55">Телефон</div>
               <a
                 href={telHref(site.phone)}

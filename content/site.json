@@ -1,7 +1,10 @@
 {
   "name": "Апликон",
   "tagline": "Разработка · Исследование · Обучение · Инновации",
-  "taglineLines": ["Разработка · Исследование", "Обучение · Инновации"],
+  "taglineLines": [
+    "Разработка · Исследование",
+    "Обучение · Инновации"
+  ],
   "domain": "aplicon.ru",
   "email": "hello@aplicon.ru",
   "learningEmail": "learn@aplicon.ru",
@@ -9,31 +12,89 @@
   "academyUrl": "https://academy.aplicon.ru",
   "githubUrl": "https://github.com/aplicon-ru",
   "messengers": [
-    { "label": "Telegram", "href": "#" },
-    { "label": "MAX", "href": "#" },
-    { "label": "VK", "href": "#" },
-    { "label": "WhatsApp", "href": "#" }
+    {
+      "label": "Telegram",
+      "href": "#"
+    },
+    {
+      "label": "MAX",
+      "href": "#"
+    },
+    {
+      "label": "VK",
+      "href": "#"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "#"
+    }
   ],
   "nav": [
-    { "label": "Работы", "href": "/works" },
-    { "label": "Команда", "href": "/team" },
-    { "label": "Контакты", "href": "/contact" }
+    {
+      "label": "Работы",
+      "href": "/works"
+    },
+    {
+      "label": "Команда",
+      "href": "/team"
+    },
+    {
+      "label": "Контакты",
+      "href": "/contact"
+    }
   ],
   "footer": {
     "team": [
-      { "label": "Работы", "href": "/works" },
-      { "label": "Команда", "href": "/team" },
-      { "label": "Услуги", "href": "/services" },
-      { "label": "Исследования", "href": "/research" },
-      { "label": "Обучение", "href": "/learning" },
-      { "label": "Технологии", "href": "/tech" }
+      {
+        "label": "Работы",
+        "href": "/works"
+      },
+      {
+        "label": "Команда",
+        "href": "/team"
+      },
+      {
+        "label": "Услуги",
+        "href": "/services"
+      },
+      {
+        "label": "Исследования",
+        "href": "/research"
+      },
+      {
+        "label": "Обучение",
+        "href": "/learning"
+      },
+      {
+        "label": "Технологии",
+        "href": "/tech"
+      }
     ],
     "company": [
-      { "label": "О компании и реквизиты", "href": "/legal" },
-      { "label": "Политика конфиденциальности", "href": "/privacy" },
-      { "label": "Блог", "href": "/blog" },
-      { "label": "Академия iMiron ↗", "href": "https://academy.aplicon.ru", "external": true },
-      { "label": "GitHub ↗", "href": "https://github.com/aplicon-ru", "external": true }
+      {
+        "label": "О компании и реквизиты",
+        "href": "/legal"
+      },
+      {
+        "label": "Политика конфиденциальности",
+        "href": "/privacy"
+      },
+      {
+        "label": "Блог",
+        "href": "/blog"
+      },
+      {
+        "label": "Академия iMiron ↗",
+        "href": "https://academy.aplicon.ru",
+        "external": true
+      },
+      {
+        "label": "GitHub ↗",
+        "href": "https://github.com/aplicon-ru",
+        "external": true
+      }
     ]
-  }
+  },
+  "officeAddress": "460048, Оренбург, ул. Промышленная, зд. 5/4, помещение 6",
+  "officeHours": "Пн–Пт 9:00–18:00, только по записи"
 }
