@@ -14,7 +14,11 @@ function machineForm(value: string) {
 
 /** Комплект реквизитов одним блоком: наименование, затем поля «Ключ: значение». */
 function requisitesBlock(list: [string, string][]) {
-  const body = list.map(([label, value]) => `${label}: ${machineForm(value)}`).join("\n");
+  // «Наименование» в блок не идёт: полное наименование уже первая строка.
+  const body = list
+    .filter(([label]) => label !== "Наименование")
+    .map(([label, value]) => `${label}: ${machineForm(value)}`)
+    .join("\n");
   return `Общество с ограниченной ответственностью «Апликон»\n${body}`;
 }
 
