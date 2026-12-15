@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Апликон — разработка, исследование, обучение, инновации. Свои продукты и проекты для заказчиков на 1С, Go, TypeScript/React.",
+    "Апликон — разработка, исследование, обучение, инновации. Продукты и проекты на 1С, Go, TypeScript/React. ООО «Апликон», ИНН 5610244039, ОГРН 1225600000526.",
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -57,6 +57,33 @@ export const viewport: Viewport = {
   themeColor: "#1A2430",
 };
 
+// Schema.org Organization: связывает сайт с ООО «Апликон» (ИНН/ОГРН/КПП),
+// чтобы поисковики не путали с одноимёнными организациями.
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `https://${site.domain}/#organization`,
+  name: site.legalName,
+  alternateName: site.name,
+  url: `https://${site.domain}/`,
+  logo: `https://${site.domain}/logo-aplicon.svg`,
+  email: site.email,
+  telephone: site.phone,
+  taxID: site.inn,
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "ИНН", value: site.inn },
+    { "@type": "PropertyValue", propertyID: "КПП", value: site.kpp },
+    { "@type": "PropertyValue", propertyID: "ОГРН", value: site.ogrn },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    postalCode: "460048",
+    addressLocality: "Оренбург",
+    streetAddress: "ул. Промышленная, зд. 5/4, помещение 6",
+    addressCountry: "RU",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -65,7 +92,12 @@ export default function RootLayout({
       lang="ru"
       className={`${unbounded.variable} ${manrope.variable} ${silkscreen.variable}`}
     >
-      <head />
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+        />
+      </head>
       <body>
         <Script id="a11y-boot" strategy="beforeInteractive">
           {A11Y_BOOT}

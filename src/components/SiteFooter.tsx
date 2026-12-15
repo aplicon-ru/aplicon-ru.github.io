@@ -49,7 +49,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="mx-auto flex max-w-[1220px] flex-wrap items-baseline justify-between gap-3 px-6 pb-[34px] text-[12.5px] text-white/62">
-        <span>© 2026 ООО «{site.name}»</span>
+        <span>© 2026 {site.legalName} · ИНН {site.inn} · ОГРН {site.ogrn}</span>
         <Link href="/dostupnost/" className="text-white/62 hover:!text-ap-accent">
           Версия для слабовидящих
         </Link>
