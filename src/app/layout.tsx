@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   description:
     "Апликон — разработка, исследование, обучение, инновации. Продукты и проекты на 1С, Go, TypeScript/React. ООО «Апликон», ИНН 5610244039, ОГРН 1225600000526.",
   manifest: "/site.webmanifest",
+  verification: { yandex: "a6bc26b522792243" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
