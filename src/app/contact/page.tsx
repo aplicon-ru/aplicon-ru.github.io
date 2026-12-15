@@ -72,6 +72,18 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <section className="mx-auto max-w-[1220px] px-6 pb-[clamp(52px,7vw,92px)]">
+        <div className="mb-4 text-[12.5px] font-semibold tracking-[.16em] text-white/55 uppercase">Мы на карте</div>
+        <div className="overflow-hidden rounded-[18px] border border-white/[.09] bg-ap-surface">
+          <iframe
+            title="Апликон на Яндекс Картах"
+            src="https://yandex.ru/map-widget/v1/?z=16&ol=biz&oid=103248807700"
+            className="block h-[340px] w-full border-0 md:h-[420px]"
+            loading="lazy"
+            allowFullScreen
+          />
+        </div>
+      </section>
     </main>
   );
 }

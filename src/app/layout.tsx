@@ -71,6 +71,7 @@ const organizationLd = {
   email: site.email,
   telephone: site.phone,
   taxID: site.inn,
+  sameAs: ["https://yandex.ru/maps/org/103248807700/"],
   identifier: [
     { "@type": "PropertyValue", propertyID: "ИНН", value: site.inn },
     { "@type": "PropertyValue", propertyID: "КПП", value: site.kpp },
