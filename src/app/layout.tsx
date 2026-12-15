@@ -44,7 +44,10 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   manifest: "/site.webmanifest",
-  verification: { yandex: "a6bc26b522792243" },
+  verification: {
+    yandex: "a6bc26b522792243",
+    google: "TOht-xRZFbf5ig94U_lwttgNlSm0Gzu345_ZcOXopj8",
+  },
   // Превью ссылок в соцсетях и мессенджерах
   openGraph: {
     type: "website",
