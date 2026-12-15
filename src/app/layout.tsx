@@ -32,20 +32,48 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
+const siteTitle = `${site.name} — разработка, исследование, обучение, инновации`;
+const siteDescription =
+  "Апликон — разработка, исследование, обучение, инновации. Продукты и проекты на 1С, Go, TypeScript/React. ООО «Апликон», ИНН 5610244039, ОГРН 1225600000526.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
   title: {
-    default: `${site.name} — разработка, исследование, обучение, инновации`,
+    default: siteTitle,
     template: `%s · ${site.name}`,
   },
-  description:
-    "Апликон — разработка, исследование, обучение, инновации. Продукты и проекты на 1С, Go, TypeScript/React. ООО «Апликон», ИНН 5610244039, ОГРН 1225600000526.",
+  description: siteDescription,
   manifest: "/site.webmanifest",
   verification: { yandex: "a6bc26b522792243" },
+  // Превью ссылок в соцсетях и мессенджерах
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    url: `https://${site.domain}/`,
+    siteName: site.name,
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Апликон — разработка, исследование, обучение, инновации",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og-image.png"],
+  },
   icons: {
+    // SVG первым: Яндекс рекомендует SVG или 120×120 для фавиконки в выдаче
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
       { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
+      { url: "/icon-120.png", sizes: "120x120", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
